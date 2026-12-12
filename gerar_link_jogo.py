@@ -4,12 +4,12 @@ import os
 import re
 import unicodedata
 
-# 🔒 DADOS PERMANENTES DO INSTAGRAM (altere aqui quando quiser)
-INSTAGRAM_PERMANENTE = "https://instagram.com/SEU_INSTAGRAM_AQUI"
-INSTAGRAM_HANDLE = "@seu_instagram"
-# Coloque o link direto da sua foto real (ex: link raw do GitHub ou foto hospedada).
-# Se deixar vazio, ele mostra um avatar inicial automático com as cores do IG.
-FOTO_PERFIL_IG = ""
+# 🔒 DADOS PERMANENTES DO INSTAGRAM
+INSTAGRAM_PERMANENTE = "https://instagram.com/kennedy_morgy"
+INSTAGRAM_HANDLE = "@kennedy_morgy"
+
+# Cole aqui a URL direta da sua foto real (ex: "https://.../foto.jpg" ou "../ig.jpg" se subir ig.jpg no repo)
+FOTO_PERFIL_IG = "../ig.jpg"
 
 PASTA_DADOS = "links_data"
 NOJEKYLL_FILE = ".nojekyll"
@@ -37,16 +37,12 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
     body {{
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(221, 42, 123, 0.22), transparent 45%),
-        radial-gradient(circle at 50% 110%, rgba(37, 99, 235, 0.24), transparent 50%),
-        #07090f;
+      background: #090c12;
       color: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 32px 18px;
-      perspective: 1000px;
     }}
 
     .stage {{
@@ -61,7 +57,6 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       box-shadow: none;
     }}
 
-    /* Topo: Instagram em cima com foto real e cor */
     .ig-top-btn {{
       width: 100%;
       display: flex;
@@ -74,36 +69,32 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
       box-shadow:
         0 7px 0 #581c87,
-        0 16px 32px rgba(221, 42, 123, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      transform: translateY(0) translateZ(0);
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transform: translateY(0);
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
     }}
 
     .ig-top-btn:hover {{
-      transform: translateY(-3px) rotateX(3deg);
+      transform: translateY(-2px);
       filter: brightness(1.05);
       box-shadow:
-        0 10px 0 #581c87,
-        0 22px 38px rgba(221, 42, 123, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        0 9px 0 #581c87,
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }}
 
     .ig-top-btn:active {{
       transform: translateY(5px);
       box-shadow:
         0 2px 0 #581c87,
-        0 6px 14px rgba(221, 42, 123, 0.25),
         inset 0 2px 4px rgba(0, 0, 0, 0.25);
     }}
 
     .ig-ring {{
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(45deg, #ffdc80, #f56040, #c13584, #833ab4);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -142,16 +133,14 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.2px;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
     }}
 
     .ig-sub {{
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
     }}
 
-    /* Título solto direto na tela */
     .game-title {{
       font-size: 28px;
       font-weight: 900;
@@ -159,13 +148,9 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       letter-spacing: -0.6px;
       line-height: 1.15;
       color: #ffffff;
-      text-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.8),
-        0 10px 25px rgba(59, 130, 246, 0.28);
       margin-top: 2px;
     }}
 
-    /* Botões de download em 3D */
     .links-3d {{
       width: 100%;
       display: flex;
@@ -187,31 +172,27 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
       box-shadow:
         0 7px 0 #153e90,
-        0 15px 28px rgba(37, 99, 235, 0.35),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
       transform: translateY(0);
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
     }}
 
     .btn-3d:nth-child(2) {{
       background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
       box-shadow:
         0 7px 0 #14532d,
-        0 15px 28px rgba(22, 163, 74, 0.28),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
     }}
 
     .btn-3d:nth-child(2):hover {{
       box-shadow:
-        0 10px 0 #14532d,
-        0 20px 34px rgba(22, 163, 74, 0.38),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+        0 9px 0 #14532d,
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
     }}
 
     .btn-3d:nth-child(2):active {{
       box-shadow:
         0 2px 0 #14532d,
-        0 6px 12px rgba(22, 163, 74, 0.2),
         inset 0 2px 4px rgba(0, 0, 0, 0.25);
     }}
 
@@ -219,44 +200,38 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
       box-shadow:
         0 7px 0 #4c1d95,
-        0 15px 28px rgba(124, 58, 237, 0.3),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
     }}
 
     .btn-3d:nth-child(3):hover {{
       box-shadow:
-        0 10px 0 #4c1d95,
-        0 20px 34px rgba(124, 58, 237, 0.4),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+        0 9px 0 #4c1d95,
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
     }}
 
     .btn-3d:nth-child(3):active {{
       box-shadow:
         0 2px 0 #4c1d95,
-        0 6px 12px rgba(124, 58, 237, 0.2),
         inset 0 2px 4px rgba(0, 0, 0, 0.25);
     }}
 
     .btn-3d:hover {{
-      transform: translateY(-3px);
-      filter: brightness(1.06);
+      transform: translateY(-2px);
+      filter: brightness(1.05);
       box-shadow:
-        0 10px 0 #153e90,
-        0 20px 34px rgba(37, 99, 235, 0.45),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+        0 9px 0 #153e90,
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
     }}
 
     .btn-3d:active {{
       transform: translateY(5px);
       box-shadow:
         0 2px 0 #153e90,
-        0 6px 12px rgba(37, 99, 235, 0.22),
         inset 0 2px 4px rgba(0, 0, 0, 0.25);
     }}
 
     .btn-label {{
       text-align: left;
-      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
     }}
 
     .dl-badge {{
@@ -268,7 +243,6 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }}
 
     .dl-icon {{
@@ -310,7 +284,7 @@ def criar_slug(texto):
 
 
 def montar_foto_ig_html():
-    inicial = (INSTAGRAM_HANDLE.lstrip("@")[:1] or "K").upper()
+    inicial = (INSTAGRAM_HANDLE.lstrip("@").strip()[:1] or "K").upper()
     if FOTO_PERFIL_IG.strip():
         foto_esc = html.escape(FOTO_PERFIL_IG.strip(), quote=True)
         return (
