@@ -9,7 +9,7 @@ INSTAGRAM_PERMANENTE = "https://instagram.com/kennedy_morgy"
 INSTAGRAM_HANDLE = "@kennedy_morgy"
 
 # Cole aqui a URL direta da sua foto real (ex: "https://.../foto.jpg" ou "../ig.jpg" se subir ig.jpg no repo)
-FOTO_PERFIL_IG = "../ig.jpg"
+FOTO_PERFIL_IG = "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
 
 PASTA_DADOS = "links_data"
 NOJEKYLL_FILE = ".nojekyll"
