@@ -1,0 +1,56 @@
+name: Atualizar Links na Bio
+
+on:
+  workflow_dispatch:
+    inputs:
+      instagram:
+        description: "Link do Instagram (deixe vazio para manter o atual)"
+        required: false
+        default: ""
+      nome_link:
+        description: "Nome do link (ex: GTA 5 Lite / Link 04)"
+        required: false
+        default: ""
+      url_link:
+        description: "URL do encurtador (deixe vazio se só quiser atualizar o Instagram)"
+        required: false
+        default: ""
+      modo:
+        description: "adicionar no topo, substituir todos ou limpar links"
+        required: false
+        default: "adicionar"
+
+permissions:
+  contents: write
+
+jobs:
+  run-atualizacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rodar script de atualização
+        env:
+          IG_URL: ${{ inputs.instagram }}
+          LINK_NOME: ${{ inputs.nome_link }}
+          LINK_URL: ${{ inputs.url_link }}
+          MODO_ACAO: ${{ inputs.modo }}
+        run: python atualizar_links.py
+
+      - name: Publicar alteração no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links.json index.html .nojekyll
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: atualizar links via run"
+            git push
+          else
+            echo "Nenhuma alteração nova para publicar."
+          fi
