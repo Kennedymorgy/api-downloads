@@ -1,0 +1,23 @@
+{
+  "nome_jogo": "KSKKMD",
+  "slug": "kskkmd",
+  "instagram": "https://instagram.com/kennedy_morgy",
+  "foto_instagram": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png",
+  "links": [
+    {
+      "opcao": 1,
+      "nome": "Opção 1",
+      "url": "1OOW"
+    },
+    {
+      "opcao": 2,
+      "nome": "Opção 2",
+      "url": "DMWMD"
+    },
+    {
+      "opcao": 3,
+      "nome": "Opção 3",
+      "url": "DWOODOW"
+    }
+  ]
+}
