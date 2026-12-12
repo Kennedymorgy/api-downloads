@@ -1,0 +1,19 @@
+{
+  "titulo": "K404",
+  "subtitulo": "Instagram & Links",
+  "instagram": "https://instagram.com/SEU_INSTAGRAM_AQUI",
+  "links": [
+    {
+      "nome": "Link 01 • Encurtador",
+      "url": "COLE_SEU_LINK_ENCURTADO_1"
+    },
+    {
+      "nome": "Link 02 • Encurtador",
+      "url": "COLE_SEU_LINK_ENCURTADO_2"
+    },
+    {
+      "nome": "Link 03 • Encurtador",
+      "url": "COLE_SEU_LINK_ENCURTADO_3"
+    }
+  ]
+}
