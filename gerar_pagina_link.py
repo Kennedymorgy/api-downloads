@@ -9,6 +9,7 @@ INSTAGRAM_PERMANENTE = "https://instagram.com/SEU_INSTAGRAM_AQUI"
 
 PASTA_DADOS = "links_data"
 NOJEKYLL_FILE = ".nojekyll"
+ULTIMO_LINK_FILE = "ultimo_link.txt"
 
 PAGINA_TEMPLATE = """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -103,6 +104,22 @@ def criar_slug(texto):
     return limpo[:50] or "link-jogo"
 
 
+def escrever_resumo_github(nome_jogo, url_limpa, arquivo_json, qtd_links):
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
+    if not summary_path:
+        return
+
+    md = (
+        f"## Página Criada com Sucesso\n\n"
+        f"- **Jogo:** {nome_jogo}\n"
+        f"- **URL Limpa para o YouTube:** `{url_limpa}`\n"
+        f"- **Opções de link salvas:** {qtd_links}\n"
+        f"- **Arquivo para renovar depois:** `{arquivo_json}`\n"
+    )
+    with open(summary_path, "a", encoding="utf-8") as f:
+        f.write(md)
+
+
 def main():
     nome_jogo = os.getenv("NOME_JOGO", "").strip()
     raw_links = [
@@ -121,7 +138,6 @@ def main():
     os.makedirs(PASTA_DADOS, exist_ok=True)
     slug = criar_slug(nome_jogo)
 
-    # Salva os dados na pasta links_data/<slug>.json para facilitar renovar/editar depois
     arquivo_json = os.path.join(PASTA_DADOS, f"{slug}.json")
     dados = {
         "nome_jogo": nome_jogo,
@@ -159,12 +175,16 @@ def main():
             f.write("")
 
     url_limpa = f"https://{owner}.github.io/{repo}/{slug}/"
-    print("=" * 65)
+    with open(ULTIMO_LINK_FILE, "w", encoding="utf-8") as f:
+        f.write(url_limpa + "\n")
+
+    escrever_resumo_github(nome_jogo, url_limpa, arquivo_json, len(urls_validas))
+
+    print("\n" + "=" * 68)
     print(f"JOGO: {nome_jogo}")
-    print(f"OPÇÕES SALVAS: {len(urls_validas)}")
-    print(f"ARQUIVO PARA RENOVAR DEPOIS: {arquivo_json}")
-    print(f"URL LIMPA PARA COLAR NO YT: {url_limpa}")
-    print("=" * 65)
+    print(f"URL LIMPA GERADA: {url_limpa}")
+    print(f"ARQUIVO NA PASTA: {arquivo_json}")
+    print("=" * 68 + "\n")
 
 
 if __name__ == "__main__":
