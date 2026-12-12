@@ -1,0 +1,23 @@
+{
+  "nome_jogo": "qkskaks",
+  "slug": "qkskaks",
+  "instagram": "https://instagram.com/kennedy_morgy",
+  "foto_instagram": "../ig.jpg",
+  "links": [
+    {
+      "opcao": 1,
+      "nome": "Opção 1",
+      "url": "dakdka"
+    },
+    {
+      "opcao": 2,
+      "nome": "Opção 2",
+      "url": "smananS"
+    },
+    {
+      "opcao": 3,
+      "nome": "Opção 3",
+      "url": "QOSOA"
+    }
+  ]
+}
