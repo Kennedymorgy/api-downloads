@@ -7,8 +7,6 @@ import unicodedata
 # 🔒 DADOS PERMANENTES DO INSTAGRAM
 INSTAGRAM_PERMANENTE = "https://instagram.com/kennedy_morgy"
 INSTAGRAM_HANDLE = "@kennedy_morgy"
-
-# Cole aqui a URL direta da sua foto real (ex: "https://.../foto.jpg" ou "../ig.jpg" se subir ig.jpg no repo)
 FOTO_PERFIL_IG = "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
 
 PASTA_DADOS = "links_data"
@@ -45,9 +43,22 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       padding: 32px 18px;
+      overflow-x: hidden;
+      position: relative;
+    }}
+
+    #chuvaCanvas {{
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
     }}
 
     .stage {{
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 430px;
       display: flex;
@@ -254,6 +265,8 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
   </style>
 </head>
 <body>
+  <canvas id="chuvaCanvas"></canvas>
+
   <main class="stage">
     <a class="ig-top-btn" href="{ig_esc}" target="_blank" rel="noopener noreferrer">
       <span class="ig-ring">
@@ -273,6 +286,118 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       {botoes_links_html}
     </div>
   </main>
+
+  <script>
+    (() => {{
+      const canvas = document.getElementById("chuvaCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let drops = [];
+      let splashes = [];
+
+      const wind = -1.35;
+
+      function resize() {{
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(180, Math.max(70, Math.floor((width * height) / 9500)));
+        drops = Array.from({{ length: targetCount }}, () => createDrop(true));
+      }}
+
+      function createDrop(randomY = false) {{
+        const depth = Math.random();
+        return {{
+          x: Math.random() * (width + 160) - 80,
+          y: randomY ? Math.random() * height : -20 - Math.random() * 80,
+          len: 12 + depth * 18,
+          speed: 8.5 + depth * 11.5,
+          width: 0.75 + depth * 1.05,
+          alpha: 0.14 + depth * 0.28,
+          depth
+        }};
+      }}
+
+      function createSplash(x, y, depth) {{
+        const count = 2 + Math.floor(depth * 2);
+        for (let i = 0; i < count; i++) {{
+          const angle = -Math.PI * (0.15 + Math.random() * 0.7);
+          const spd = 1.2 + Math.random() * 2.4;
+          splashes.push({{
+            x,
+            y,
+            vx: Math.cos(angle) * spd + wind * 0.4,
+            vy: Math.sin(angle) * spd,
+            life: 1,
+            decay: 0.055 + Math.random() * 0.035,
+            r: 0.9 + depth * 0.8
+          }});
+        }}
+      }}
+
+      function tick() {{
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < drops.length; i++) {{
+          const d = drops[i];
+          const dx = wind * (d.speed * 0.14);
+          const dy = d.speed;
+
+          const grad = ctx.createLinearGradient(d.x, d.y, d.x + dx * 2.2, d.y + d.len);
+          grad.addColorStop(0, `rgba(186, 214, 255, 0)`);
+          grad.addColorStop(1, `rgba(210, 228, 255, ${{d.alpha.toFixed(3)}})`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = d.width;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x + dx * 2.2, d.y + d.len);
+          ctx.stroke();
+
+          d.x += dx;
+          d.y += dy;
+
+          if (d.y + d.len >= height - 4) {{
+            if (Math.random() < 0.35) {{
+              createSplash(d.x + dx * 2.2, height - 3, d.depth);
+            }}
+            drops[i] = createDrop(false);
+          }} else if (d.x < -120 || d.x > width + 120) {{
+            drops[i] = createDrop(false);
+          }}
+        }}
+
+        for (let i = splashes.length - 1; i >= 0; i--) {{
+          const s = splashes[i];
+          ctx.fillStyle = `rgba(210, 228, 255, ${{(s.life * 0.35).toFixed(3)}})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.14;
+          s.life -= s.decay;
+
+          if (s.life <= 0) {{
+            splashes.splice(i, 1);
+          }}
+        }}
+
+        requestAnimationFrame(tick);
+      }}
+
+      window.addEventListener("resize", resize);
+      resize();
+      requestAnimationFrame(tick);
+    }})();
+  </script>
 
   {social_banner_html}
 </body>
