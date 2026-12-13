@@ -15,6 +15,8 @@ PASTA_DADOS = "links_data"
 NOJEKYLL_FILE = ".nojekyll"
 ULTIMO_LINK_FILE = "ultimo_link.txt"
 
+SOCIAL_BANNER_SCRIPT = '<script data-cfasync="false" src="https://bellnewyork.org/14/0913177b284476f40e0fd5138c914324"></script>'
+
 ICONE_DOWNLOAD_SVG = """<svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M12 3v12"></path>
   <path d="m7 10 5 5 5-5"></path>
@@ -271,6 +273,8 @@ PAGINA_TEMPLATE = """<!DOCTYPE html>
       {botoes_links_html}
     </div>
   </main>
+
+  {social_banner_html}
 </body>
 </html>
 """
@@ -334,6 +338,7 @@ def main():
         "slug": slug,
         "instagram": INSTAGRAM_PERMANENTE,
         "foto_instagram": FOTO_PERFIL_IG,
+        "social_banner": SOCIAL_BANNER_SCRIPT,
         "links": [
             {"opcao": idx, "nome": f"Opção {idx}", "url": url}
             for idx, url in enumerate(urls_validas, 1)
@@ -359,6 +364,7 @@ def main():
         handle_esc=html.escape(INSTAGRAM_HANDLE),
         ig_foto_html=montar_foto_ig_html(),
         botoes_links_html="\n      ".join(botoes_html),
+        social_banner_html=SOCIAL_BANNER_SCRIPT,
     )
 
     pasta_slug = os.path.join(".", slug)
